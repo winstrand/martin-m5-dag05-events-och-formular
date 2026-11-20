@@ -24,7 +24,7 @@ const knappHero = hamta('#hero .knapp')
 knappHero.addEventListener('click', (action) => {
   console.log('CLICK')
   console.log(action.type, action.target)
-  action.preventDefault()
+  //action.preventDefault()
 })
 
 // DEL 2: filtret ----------------------------------------------------------
