@@ -36,6 +36,7 @@ export function skapaRattKort(ratt: Ratt): HTMLElement {
   addButton.dataset.id = '' + ratt.id
   addButton.ariaLabel = `Lägg ${ratt.namn} i beställningen`
   addButton.textContent = `Lägg ${ratt.namn} i beställningen`
+  addButton.type = 'button'
 
   kort.append(bild, rubrik, text, pris, addButton)
   return kort
