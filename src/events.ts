@@ -48,7 +48,6 @@ export function kopplaLaggTill(
   vidLaggTill: (id: number) => void
 ): void {
   // TODO
-  /*
 
   console.log('Cont: ', container)
 
@@ -62,5 +61,5 @@ export function kopplaLaggTill(
     console.log('Data ID', card.dataset.id)
     vidLaggTill(Number(card.dataset.id))
   }
-	*/
+  /**/
 }

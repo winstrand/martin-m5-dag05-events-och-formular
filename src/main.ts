@@ -53,7 +53,7 @@ function uppdateraMeny(filter: Filter): void {
     uppdateraMeny(filter)
   })
 }
-console.log('HUSTON: !!!')
+
 uppdateraMeny('alla')
 
 // DEL 3 (fördjupning): beställningen ---------------------------------------
