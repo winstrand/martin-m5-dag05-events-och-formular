@@ -48,4 +48,19 @@ export function kopplaLaggTill(
   vidLaggTill: (id: number) => void
 ): void {
   // TODO
+  /*
+
+  console.log('Cont: ', container)
+
+  const knapp = container.querySelector('button.lagg-i-order')
+  if (knapp) {
+    console.log('Knapp', knapp)
+    // container.addEventListener('click', (action) => { if (!knapp) return console.log('Knapp', knapp)})
+  }
+  const card = container.querySelector('article')
+  if (Number(card.dataset.id)) {
+    console.log('Data ID', card.dataset.id)
+    vidLaggTill(Number(card.dataset.id))
+  }
+	*/
 }
