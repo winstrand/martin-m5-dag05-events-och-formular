@@ -45,7 +45,6 @@ function uppdateraMeny(filter: Filter): void {
   uppdateraRubrik(menuTitle, myMenu.length)
 
   if (menuCheepest) {
-    console.log('Dagens billigaste lunch: ', menuCheepest.id)
     markeraDagensRatt(menuContainer, menuCheepest.id)
   }
 
