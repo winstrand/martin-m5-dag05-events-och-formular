@@ -1,20 +1,28 @@
 // Dag 5: Bokningsformuläret. Kopplas på kontakt.html.
-import { valideraNamn, valideraEpost, valideraTelefon, valideraDatum, valideraAntal, valideraFormular, dagensDatum } from "./validering";
+import {
+  valideraNamn,
+  valideraEpost,
+  valideraTelefon,
+  valideraDatum,
+  valideraAntal,
+  valideraFormular,
+  dagensDatum
+} from './validering'
 
-import { hamta } from "./dom";
+import { hamta } from './dom'
 
-type Falt = HTMLInputElement | HTMLSelectElement;
+type Falt = HTMLInputElement | HTMLSelectElement
 
-const form = hamta<HTMLFormElement>("#bokningsform");
-const bekraftelse = hamta("#bekraftelse");
+const form = hamta<HTMLFormElement>('#bokningsform')
+const bekraftelse = hamta('#bekraftelse')
 
 // elements.namedItem ger Element | RadioNodeList | null. Vi kollar att det är ett fält vi känner igen.
 function hittaFalt(namn: string): Falt {
-  const falt = form.elements.namedItem(namn);
+  const falt = form.elements.namedItem(namn)
   if (falt instanceof HTMLInputElement || falt instanceof HTMLSelectElement) {
-    return falt;
+    return falt
   }
-  throw new Error(`Fältet ${namn} saknas i formuläret`);
+  throw new Error(`Fältet ${namn} saknas i formuläret`)
 }
 
 // Vilken regel hör till vilket fält? Nyckeln är fältets name-attribut.
@@ -23,8 +31,8 @@ const regler: Record<string, (text: string) => string> = {
   epost: valideraEpost,
   telefon: valideraTelefon,
   datum: (text: string) => valideraDatum(text, dagensDatum()),
-  antal: valideraAntal,
-};
+  antal: valideraAntal
+}
 
 // 1. visaFel(falt, meddelande): visa ett felmeddelande under fältet.
 //    - Finns det inget <p class="falt-fel" id="NAMN-fel"> efter fältet? Skapa det (insertAdjacentElement("afterend", p)).
@@ -33,6 +41,33 @@ const regler: Record<string, (text: string) => string> = {
 //      Annars: falt.setAttribute("aria-invalid", "true") och aria-describedby = p:ts id.
 function visaFel(falt: Falt, meddelande: string): void {
   // TODO
+  console.log('visaFel:', falt, meddelande)
+
+  const fldInput = document.querySelector(`#${falt}`)
+
+  if (!document.querySelector(`#${falt.id}-fel`)) {
+    console.log(`${falt}: Det finns inte någon <p>`)
+
+    const errElement = document.createElement('p')
+    errElement.className = 'falt-fel'
+    errElement.id = `${fldInput?.id}-fel`
+
+    fldInput?.insertAdjacentElement('afterend', errElement)
+  }
+  const fldError = document.querySelector(`#${falt}-fel`)
+
+  console.log('InputData fält:', fldInput)
+  console.log('ErrorData fält:', fldError)
+
+  if (meddelande.length !== 0) {
+    fldError.textContent = meddelande
+    fldError?.setAttribute('aria-invalid', 'true')
+    fldError?.setAttribute('aria-describedby', fldInput?.id)
+  } else {
+    fldError.textContent = ''
+    fldError?.removeAttribute('aria-invalid')
+    fldError?.removeAttribute('aria-describedby')
+  }
 }
 
 // 2. Koppla varje fält i regler: validera när användaren LÄMNAR fältet ("blur"),
@@ -46,3 +81,25 @@ function visaFel(falt: Falt, meddelande: string): void {
 //    så loopa och ta bara värden där typeof varde === "string".
 //    Använd hittaFalt(namn) för att hämta ett fält med rätt typ.
 // TODO
+
+/*
+const knapp = document.querySelector('#bokningsform .knapp')
+knapp?.addEventListener('click', (handelse) => {
+  handelse.preventDefault()
+  console.log('Skicka bokning')
+})
+ */
+form.addEventListener('submit', (handelse) => {
+  handelse.preventDefault()
+  const varden = Object.fromEntries(new FormData(form))
+  console.log('FORM EventListner', varden)
+  const frmErrors = valideraFormular(varden, dagensDatum())
+  console.log('frmE values: ', frmErrors)
+  for (const key in frmErrors) {
+    if (!Object.hasOwn(frmErrors, key)) continue
+
+    const element = frmErrors[key]
+    console.log(`${key} : `, element)
+    visaFel(key, element)
+  }
+})

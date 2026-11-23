@@ -8,6 +8,7 @@ export function laggTillIOrder(order: OrderRad[], id: number): OrderRad[] {
   //console.log('Lätt till i Order:', order, id)
   const newOrder: OrderRad[] = order.reduce((summa, ratt) => {
     summa[ratt.id] = (summa[ratt.id] || 0) + 1
+    //summa[ratt.id] = (summa["id":ratt.id] || 0) + 1
     return summa
   }, {})
   return newOrder
