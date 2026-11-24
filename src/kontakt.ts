@@ -39,6 +39,11 @@ const regler: Record<string, (text: string) => string> = {
 //    - p.textContent = meddelande
 //    - Är meddelandet tomt: ta bort aria-invalid och aria-describedby från fältet.
 //      Annars: falt.setAttribute("aria-invalid", "true") och aria-describedby = p:ts id.
+/**
+ * Visar felmedelanden för inmatningsfätl där det finns
+ * @param falt
+ * @param meddelande
+ */
 function visaFel(falt: Falt, meddelande: string): void {
   // TODO
   console.log('visaFel:', falt, meddelande)
@@ -74,6 +79,33 @@ function visaFel(falt: Falt, meddelande: string): void {
 //    och validera på nytt vid "input" men bara om fältet redan är markerat som fel (aria-invalid="true").
 // TODO
 
+/* for (const key in regler) {
+  if (!Object.hasOwn(regler, key)) continue
+
+  const element = regler[key]
+  console.log('Loop: ', key, element)
+
+  const fldInput = document.querySelector(`#${key}`)
+
+  console.log('Inmatningsfältet: ', fldInput)
+  console.log('Inmatningsfältet värde: ', fldInput?.value)
+
+  fldInput?.addEventListener('blur', (e) => {
+    const frmErrors = element(fldInput.value)
+    visaFel(fldInput, frmErrors)
+  })
+
+  //const regler: Record<string, (text: string) => string> = {
+  //  namn: valideraNamn,
+  //  epost: valideraEpost,
+  //  telefon: valideraTelefon,
+  //  datum: (text: string) => valideraDatum(text, dagensDatum()),
+  //  antal: valideraAntal
+  //}
+}
+ */
+//form.addEventListener('blur', (e) => {})
+
 // 3. Vid "submit": preventDefault(). Validera hela formuläret med valideraFormular.
 //    - Finns fel: visa dem alla med visaFel, flytta fokus till första felaktiga fältet.
 //    - Annars: skriv "Tack! Vi bekräftar din bokning inom ett dygn." i #bekraftelse och töm formuläret (form.reset()).
@@ -89,6 +121,7 @@ knapp?.addEventListener('click', (handelse) => {
   console.log('Skicka bokning')
 })
  */
+
 form.addEventListener('submit', (handelse) => {
   handelse.preventDefault()
   const varden = Object.fromEntries(new FormData(form))
@@ -103,3 +136,22 @@ form.addEventListener('submit', (handelse) => {
     visaFel(key, element)
   }
 })
+/*
+form.addEventListener('submit', (handelse) => {
+  handelse.preventDefault()
+  const varden = Object.fromEntries(new FormData(form))
+  //console.log('FORM EventListner', varden)
+
+  const frmErrors = valideraFormular(varden, dagensDatum())
+  //console.log('frmE values: ', frmErrors)
+  for (const key in frmErrors) {
+    if (!Object.hasOwn(frmErrors, key)) continue
+
+    const element = frmErrors[key]
+    //console.log(`${key} : `, element)
+    const falt = hittaFalt(key)
+
+    visaFel(falt, element)
+  }
+})
+*/

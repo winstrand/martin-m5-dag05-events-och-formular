@@ -46,7 +46,7 @@ export function valideraTelefon(text: string): string {
     errorText = ''
 	}
  */
-  console.log('validateTelefon: ', text)
+  //console.log('validateTelefon: ', text)
 
   if (
     phoneFilter.exec(phoneNumber)[0] !== phoneNumber &&
@@ -109,7 +109,7 @@ export function valideraFormular(
   const antal: string = valideraAntal(varden.antal)
   const datum: string = valideraDatum(varden.datum, idag)
 
-  console.log('Värden att validera: ', varden, idag)
+  //console.log('Värden att validera: ', varden, idag)
 
   /*   console.log('namn: ', varden.namn)
   console.log('ep: ', varden.epost)
@@ -123,6 +123,6 @@ export function valideraFormular(
   if (antal.length > 0) frmObject.antal = antal
   if (datum.length > 0) frmObject.datum = datum
 
-  console.log('Retur objekt: ', frmObject)
+  //console.log('Retur objekt: ', frmObject)
   return frmObject
 }
