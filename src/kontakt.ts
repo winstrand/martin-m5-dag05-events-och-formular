@@ -46,7 +46,6 @@ const regler: Record<string, (text: string) => string> = {
  */
 function visaFel(falt: Falt, meddelande: string): void {
   // TODO
-  console.log('Start visaFel:', falt, meddelande)
   let fldInput
 
   if (typeof falt === 'string') fldInput = document.querySelector(`#${falt}`)
@@ -54,8 +53,6 @@ function visaFel(falt: Falt, meddelande: string): void {
   //const fldInput = hittaFalt(falt.id)
 
   if (!document.querySelector(`#${fldInput.id}-fel`)) {
-    console.log(`${falt.id}: Det finns inte någon <p>`)
-
     const errElement = document.createElement('p')
     errElement.className = 'falt-fel'
     errElement.id = `${fldInput?.id}-fel`
@@ -63,9 +60,6 @@ function visaFel(falt: Falt, meddelande: string): void {
     fldInput?.insertAdjacentElement('afterend', errElement)
   }
   const fldError = document.querySelector(`#${fldInput.id}-fel`)
-
-  console.log('InputData fält:', fldInput)
-  console.log('ErrorData fält:', fldError)
 
   if (meddelande.length !== 0) {
     fldError.textContent = meddelande
@@ -114,33 +108,6 @@ for (const falt of form.querySelectorAll('input, textarea, select')) {
   }
 }
 
-/* for (const key in regler) {
-  if (!Object.hasOwn(regler, key)) continue
-
-  const element = regler[key]
-  console.log('Loop: ', key, element)
-
-  const fldInput = document.querySelector(`#${key}`)
-
-  console.log('Inmatningsfältet: ', fldInput)
-  console.log('Inmatningsfältet värde: ', fldInput?.value)
-
-  fldInput?.addEventListener('blur', (e) => {
-    const frmErrors = element(fldInput.value)
-    visaFel(fldInput, frmErrors)
-  })
-
-  //const regler: Record<string, (text: string) => string> = {
-  //  namn: valideraNamn,
-  //  epost: valideraEpost,
-  //  telefon: valideraTelefon,
-  //  datum: (text: string) => valideraDatum(text, dagensDatum()),
-  //  antal: valideraAntal
-  //}
-}
- */
-//form.addEventListener('blur', (e) => {})
-
 // 3. Vid "submit": preventDefault(). Validera hela formuläret med valideraFormular.
 //    - Finns fel: visa dem alla med visaFel, flytta fokus till första felaktiga fältet.
 //    - Annars: skriv "Tack! Vi bekräftar din bokning inom ett dygn." i #bekraftelse och töm formuläret (form.reset()).
@@ -148,14 +115,6 @@ for (const falt of form.querySelectorAll('input, textarea, select')) {
 //    så loopa och ta bara värden där typeof varde === "string".
 //    Använd hittaFalt(namn) för att hämta ett fält med rätt typ.
 // TODO
-
-/*
-const knapp = document.querySelector('#bokningsform .knapp')
-knapp?.addEventListener('click', (handelse) => {
-  handelse.preventDefault()
-  console.log('Skicka bokning')
-})
- */
 
 form.addEventListener('submit', (handelse) => {
   handelse.preventDefault()
@@ -171,22 +130,3 @@ form.addEventListener('submit', (handelse) => {
     visaFel(key, element)
   }
 })
-/*
-form.addEventListener('submit', (handelse) => {
-  handelse.preventDefault()
-  const varden = Object.fromEntries(new FormData(form))
-  //console.log('FORM EventListner', varden)
-
-  const frmErrors = valideraFormular(varden, dagensDatum())
-  //console.log('frmE values: ', frmErrors)
-  for (const key in frmErrors) {
-    if (!Object.hasOwn(frmErrors, key)) continue
-
-    const element = frmErrors[key]
-    //console.log(`${key} : `, element)
-    const falt = hittaFalt(key)
-
-    visaFel(falt, element)
-  }
-})
-*/
