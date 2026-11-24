@@ -46,12 +46,15 @@ const regler: Record<string, (text: string) => string> = {
  */
 function visaFel(falt: Falt, meddelande: string): void {
   // TODO
-  console.log('visaFel:', falt, meddelande)
+  console.log('Start visaFel:', falt, meddelande)
+  let fldInput
 
-  const fldInput = document.querySelector(`#${falt}`)
+  if (typeof falt === 'string') fldInput = document.querySelector(`#${falt}`)
+  else fldInput = document.querySelector(`#${falt.id}`)
+  //const fldInput = hittaFalt(falt.id)
 
-  if (!document.querySelector(`#${falt.id}-fel`)) {
-    console.log(`${falt}: Det finns inte någon <p>`)
+  if (!document.querySelector(`#${fldInput.id}-fel`)) {
+    console.log(`${falt.id}: Det finns inte någon <p>`)
 
     const errElement = document.createElement('p')
     errElement.className = 'falt-fel'
@@ -59,7 +62,7 @@ function visaFel(falt: Falt, meddelande: string): void {
 
     fldInput?.insertAdjacentElement('afterend', errElement)
   }
-  const fldError = document.querySelector(`#${falt}-fel`)
+  const fldError = document.querySelector(`#${fldInput.id}-fel`)
 
   console.log('InputData fält:', fldInput)
   console.log('ErrorData fält:', fldError)
@@ -78,6 +81,38 @@ function visaFel(falt: Falt, meddelande: string): void {
 // 2. Koppla varje fält i regler: validera när användaren LÄMNAR fältet ("blur"),
 //    och validera på nytt vid "input" men bara om fältet redan är markerat som fel (aria-invalid="true").
 // TODO
+
+for (const falt of form.querySelectorAll('input, textarea, select')) {
+  //console.log('Fält: ', falt)
+  switch (falt.id) {
+    case 'namn':
+      falt.addEventListener('blur', () =>
+        visaFel(falt, valideraNamn(falt.value))
+      )
+      break
+    case 'epost':
+      falt.addEventListener('blur', () =>
+        visaFel(falt, valideraEpost(falt.value))
+      )
+      break
+    case 'telefon':
+      falt.addEventListener('blur', () =>
+        visaFel(falt, valideraTelefon(falt.value))
+      )
+      break
+    case 'datum':
+      falt.addEventListener('blur', () =>
+        visaFel(falt, valideraDatum(falt.value, dagensDatum()))
+      )
+      break
+    case 'antal':
+      falt.addEventListener('blur', () =>
+        visaFel(falt, valideraAntal(falt.value))
+      )
+      break
+    default:
+  }
+}
 
 /* for (const key in regler) {
   if (!Object.hasOwn(regler, key)) continue

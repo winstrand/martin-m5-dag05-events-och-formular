@@ -2,7 +2,11 @@
 // Varje valideraX-funktion tar ett värde (text) och returnerar ett felmeddelande som text,
 // eller en tom text "" om värdet är giltigt. Meddelandena står i tests.js.
 
-// Namn: obligatoriskt, minst 2 tecken efter trim().
+/**
+ * Namn: obligatoriskt, minst 2 tecken efter trim().
+ * @param text
+ * @returns
+ */
 export function valideraNamn(text: string): string {
   // TODO
   let errorText: string = ''
@@ -16,7 +20,11 @@ export function valideraNamn(text: string): string {
   return errorText
 }
 
-// E-post: obligatorisk, måste innehålla @, och ha formen text@text.text.
+/**
+ * E-post: obligatorisk, måste innehålla @, och ha formen text@text.text.
+ * @param text
+ * @returns
+ */
 export function valideraEpost(text: string): string {
   // TODO
   let errorText: string = ''
@@ -33,7 +41,11 @@ export function valideraEpost(text: string): string {
   return errorText
 }
 
-// Telefon: VALFRI (tom text är giltigt). Annars bara siffror, mellanslag, + och -, och minst 7 siffror.
+/**
+ * Telefon: VALFRI (tom text är giltigt). Annars bara siffror, mellanslag, + och -, och minst 7 siffror.
+ * @param text
+ * @returns
+ */
 export function valideraTelefon(text: string): string {
   // TODO
   let errorText: string = ''
@@ -60,7 +72,12 @@ export function valideraTelefon(text: string): string {
   return errorText
 }
 
-// Datum: obligatoriskt. text och idag är datum som "2026-10-19". Inte före idag.
+/**
+ * Datum: obligatoriskt. text och idag är datum som "2026-10-19". Inte före idag.
+ * @param text
+ * @param idag
+ * @returns
+ */
 export function valideraDatum(text: string, idag: string): string {
   // TODO
   let errorText: string = ''
@@ -76,7 +93,11 @@ export function valideraDatum(text: string, idag: string): string {
   return errorText
 }
 
-// Antal personer: obligatoriskt (en tom text betyder att inget valts).
+/**
+ * Antal personer: obligatoriskt (en tom text betyder att inget valts).
+ * @param text
+ * @returns
+ */
 export function valideraAntal(text: string): string {
   // TODO
   let errorText: string = ''
@@ -87,14 +108,23 @@ export function valideraAntal(text: string): string {
   return errorText
 }
 
-// Dagens datum som "2026-10-19" (färdig, du behöver inte ändra den).
+/**
+ * Dagens datum som "2026-10-19" (färdig, du behöver inte ändra den).
+ * @returns
+ */
 export function dagensDatum(): string {
   return new Date().toLocaleDateString('sv-SE')
 }
 
-// Validera ett helt formulär. varden = { namn, epost, telefon, datum, antal } (texter).
-// Returnera ett objekt med BARA de fält som har fel: { namn: "Fyll i ditt namn." }
-// Giltigt formulär ger ett tomt objekt {}.
+/**
+ * Validera ett helt formulär. varden = { namn, epost, telefon, datum, antal } (texter).
+ * Returnera ett objekt med BARA de fält som har fel: { namn: "Fyll i ditt namn." }
+ * Giltigt formulär ger ett tomt objekt {}.
+ *
+ * @param varden
+ * @param idag
+ * @returns
+ */
 export function valideraFormular(
   varden: Record<string, string>,
   idag: string
